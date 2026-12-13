@@ -57,4 +57,11 @@ public class Nota {
 
     @UpdateTimestamp
     private Instant atualizadoEm;
+
+    public Nota(Lote lote, String nomeArquivo, byte[] xml) {
+        this.lote = lote;
+        this.nomeArquivo = nomeArquivo;
+        this.xml = xml;
+        this.status = StatusNota.RECEBIDA;
+    }
 }
