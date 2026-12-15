@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261244555666000181550010000020451730192841" versao="4.00">
+        <ide>
+          <mod>55</mod>
+          <serie>1</serie>
+          <nNF>2045</nNF>
+          <dhEmi>2026-12-02T14:05:12-03:00</dhEmi>
+        </ide>
+        <emit>
+          <CNPJ>44555666000181</CNPJ>
+          <xNome>Comercial Ficticia S.A.</xNome>
+        </emit>
+        <det nItem="1">
+          <prod>
+            <cProd>ARR5</cProd>
+            <xProd>Arroz tipo 1 5kg</xProd>
+            <qCom>4.0000</qCom>
+            <vUnCom>27.4900000000</vUnCom>
+            <vProd>109.96</vProd>
+          </prod>
+        </det>
+        <det nItem="2">
+          <prod>
+            <cProd>FEI1</cProd>
+            <xProd>Feijão carioca 1kg</xProd>
+            <qCom>6.0000</qCom>
+            <vUnCom>8.7500000000</vUnCom>
+            <vProd>52.50</vProd>
+          </prod>
+        </det>
+        <det nItem="3">
+          <prod>
+            <cProd>OLE9</cProd>
+            <xProd>Óleo de soja 900ml</xProd>
+            <qCom>3.0000</qCom>
+            <vUnCom>7.9900000000</vUnCom>
+            <vProd>23.97</vProd>
+          </prod>
+        </det>
+        <total>
+          <ICMSTot>
+            <vProd>186.43</vProd>
+            <vNF>186.43</vNF>
+          </ICMSTot>
+        </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

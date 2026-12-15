@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261277888999000181550020000003151509372810" versao="4.00">
+        <ide>
+          <mod>55</mod>
+          <serie>2</serie>
+          <nNF>315</nNF>
+          <dhEmi>2026-12-03T09:00:00-03:00</dhEmi>
+        </ide>
+        <emit>
+          <CNPJ>77888999000181</CNPJ>
+          <xNome>Ferragens Modelo Ltda</xNome>
+        </emit>
+        <det nItem="1">
+          <prod>
+            <cProd>PAR35</cProd>
+            <xProd>Parafuso sextavado M6</xProd>
+            <qCom>1000.0000</qCom>
+            <vUnCom>0.0035000000</vUnCom>
+            <vProd>3.50</vProd>
+          </prod>
+        </det>
+        <det nItem="2">
+          <prod>
+            <cProd>ARR12</cProd>
+            <xProd>Arruela lisa 1/4</xProd>
+            <qCom>2500.0000</qCom>
+            <vUnCom>0.0124000000</vUnCom>
+            <vProd>31.00</vProd>
+          </prod>
+        </det>
+        <total>
+          <ICMSTot>
+            <vProd>34.50</vProd>
+            <vNF>34.50</vNF>
+          </ICMSTot>
+        </total>
+    </infNFe>
+  </NFe>
+</nfeProc>

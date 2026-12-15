@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261244555666000181550010000020461192847309" versao="4.00">
+        <ide>
+          <mod>55</mod>
+          <serie>1</serie>
+          <nNF>2046</nNF>
+          <dhEmi>2026-12-04T16:45:00-03:00</dhEmi>
+        </ide>
+        <det nItem="1">
+          <prod>
+            <cProd>ARR5</cProd>
+            <xProd>Arroz tipo 1 5kg</xProd>
+            <qCom>1.0000</qCom>
+            <vUnCom>27.4900000000</vUnCom>
+            <vProd>27.49</vProd>
+          </prod>
+        </det>
+        <total>
+          <ICMSTot>
+            <vProd>27.49</vProd>
+            <vNF>27.49</vNF>
+          </ICMSTot>
+        </total>
+    </infNFe>
+  </NFe>
+</nfeProc>
