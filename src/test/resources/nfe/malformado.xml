@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35261211222333000181550010000010021661204732" versao="4.00">
+        <ide>
+          <mod>55</mod>
+          <serie>1</serie>
+          <nNF>1002</nNF>
+          <dhEmi>2026-12-04T11:20:00-03:00</dhEmi>
+        </ide>
+        <emit>
+          <CNPJ>11222333000181</CNPJ>
+          <xNome>Distribuidora Exemplo Ltda
+        </emit>
+        <det nItem="1">
+          <prod>
+            <cProd>CAF500</cProd>
+            <xProd>Café torrado e moído 500g</xProd>
+            <qCom>2.0000</qCom>
+            <vUnCom>18.9000000000</vUnCom>
+            <vProd>37.80</vProd>
+          </prod>
+        </det>
+        <total>
+          <ICMSTot>
+            <vProd>37.80</vProd>
+            <vNF>37.80</vNF>
+          </ICMSTot>
+        </total>
+    </infNFe>
+  </NFe>
+</nfeProc>
