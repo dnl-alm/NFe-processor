@@ -17,7 +17,6 @@ public class Lote {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotNull
     @CreationTimestamp
     @Column(updatable = false)
     private Instant criadoEm;
