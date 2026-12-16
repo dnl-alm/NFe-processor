@@ -17,4 +17,10 @@ public class GlobalExceptionHandler {
                 .body(ex.getMessage());
     }
 
+    public ResponseEntity<String> handleLoteNaoEncontrado(LoteNaoEncontradoException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
+    }
+
 }

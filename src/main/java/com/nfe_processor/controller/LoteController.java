@@ -1,13 +1,11 @@
 package com.nfe_processor.controller;
 
 import com.nfe_processor.dto.response.LoteRecebidoResponse;
+import com.nfe_processor.dto.response.LoteResponse;
 import com.nfe_processor.service.LoteService;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -36,5 +34,10 @@ public class LoteController {
         return ResponseEntity.accepted()
                 .location(location)
                 .body(new LoteRecebidoResponse(loteId));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<LoteResponse> buscarPorId(@PathVariable Long id) {
+        return ResponseEntity.ok(loteService.buscarLote(id));
     }
 }

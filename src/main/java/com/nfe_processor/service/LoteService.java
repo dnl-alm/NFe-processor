@@ -2,9 +2,13 @@ package com.nfe_processor.service;
 
 import com.nfe_processor.domain.entity.Lote;
 import com.nfe_processor.domain.entity.Nota;
+import com.nfe_processor.domain.enums.StatusLote;
+import com.nfe_processor.dto.response.LoteResponse;
 import com.nfe_processor.exception.ArquivoInvalidoException;
+import com.nfe_processor.exception.LoteNaoEncontradoException;
 import com.nfe_processor.repository.LoteRepository;
 import com.nfe_processor.repository.NotaRepository;
+import com.nfe_processor.repository.projection.NotaProjection;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -60,6 +64,35 @@ public class LoteService {
         notaRepository.saveAll(notas);
 
         return lote.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public LoteResponse buscarLote(Long id) {
+        var lote = loteRepository.findById(id).orElseThrow(() -> new LoteNaoEncontradoException("Lote não encontrado: " + id));
+
+        List<NotaProjection> notas = notaRepository.findByLoteId(lote.getId());
+
+        StatusLote status = StatusLote.calcular(
+                notas.stream()
+                        .map(NotaProjection::getStatus)
+                        .toList()
+        );
+
+        List<LoteResponse.NotaResponse> notaResponses = notas.stream()
+                .map(nota -> new LoteResponse.NotaResponse(
+                        nota.getId(),
+                        nota.getNomeArquivo(),
+                        nota.getStatus(),
+                        nota.getMotivoErro()
+                ))
+                .toList();
+
+        return new LoteResponse(
+                lote.getId(),
+                lote.getCriadoEm(),
+                status,
+                notaResponses
+        );
     }
 
     private byte[] lerBytes(MultipartFile arquivo) {
