@@ -4,11 +4,13 @@ import com.nfe_processor.domain.entity.Lote;
 import com.nfe_processor.domain.entity.Nota;
 import com.nfe_processor.domain.enums.StatusLote;
 import com.nfe_processor.dto.response.LoteResponse;
+import com.nfe_processor.event.LoteRecebidoEvent;
 import com.nfe_processor.exception.ArquivoInvalidoException;
 import com.nfe_processor.exception.LoteNaoEncontradoException;
 import com.nfe_processor.repository.LoteRepository;
 import com.nfe_processor.repository.NotaRepository;
 import com.nfe_processor.repository.projection.NotaProjection;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,10 +27,12 @@ public class LoteService {
 
     private final LoteRepository loteRepository;
     private final NotaRepository notaRepository;
+    private final ApplicationEventPublisher publisher;
 
-    public LoteService(LoteRepository loteRepository, NotaRepository notaRepository) {
+    public LoteService(LoteRepository loteRepository, NotaRepository notaRepository, ApplicationEventPublisher publisher) {
         this.loteRepository = loteRepository;
         this.notaRepository = notaRepository;
+        this.publisher = publisher;
     }
 
     @Transactional
@@ -62,6 +66,9 @@ public class LoteService {
             notas.add(new Nota(lote, arquivo.getOriginalFilename(), lerBytes(arquivo)));
         }
         notaRepository.saveAll(notas);
+
+        List<Long> notaIds = notas.stream().map(Nota::getId).toList();
+        publisher.publishEvent(new LoteRecebidoEvent(notaIds));
 
         return lote.getId();
     }
