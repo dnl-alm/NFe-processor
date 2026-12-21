@@ -40,4 +40,9 @@ public class LoteController {
     public ResponseEntity<LoteResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(loteService.buscarLote(id));
     }
+
+    @GetMapping("/{id}/erros")
+    public ResponseEntity<List<LoteResponse.NotaResponse>> buscarErros(@PathVariable Long id) {
+        return ResponseEntity.ok(loteService.buscarErros(id));
+    }
 }

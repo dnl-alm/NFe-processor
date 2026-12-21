@@ -1,12 +1,18 @@
 package com.nfe_processor.service;
 
+import com.nfe_processor.domain.entity.ItemNota;
 import com.nfe_processor.domain.entity.Nota;
 import com.nfe_processor.domain.enums.StatusNota;
+import com.nfe_processor.exception.XmlInvalidoException;
+import com.nfe_processor.repository.ItemNotaRepository;
 import com.nfe_processor.repository.NotaRepository;
+import com.nfe_processor.xml.InfNFeXml;
+import com.nfe_processor.xml.NfeXmlParser;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Optional;
 
 @Slf4j
@@ -14,9 +20,13 @@ import java.util.Optional;
 public class ProcessamentoNotaService {
 
     private final NotaRepository notaRepository;
+    private final ItemNotaRepository itemNotaRepository;
+    private final NfeXmlParser nfeXmlParser;
 
-    public ProcessamentoNotaService(NotaRepository notaRepository) {
+    public ProcessamentoNotaService(NotaRepository notaRepository,  ItemNotaRepository itemNotaRepository, NfeXmlParser nfeXmlParser) {
         this.notaRepository = notaRepository;
+        this.itemNotaRepository = itemNotaRepository;
+        this.nfeXmlParser = nfeXmlParser;
     }
 
     @Transactional
@@ -27,8 +37,39 @@ public class ProcessamentoNotaService {
             return;
         }
 
-        notaEncontrada.get().setStatus(StatusNota.PROCESSANDO);
+        Nota nota  = notaEncontrada.get();
+        nota.marcarProcessando();
 
+        InfNFeXml infNFe;
+        try {
+            infNFe = nfeXmlParser.ler(nota.getXml());
+        }  catch (XmlInvalidoException e) {
+            nota.marcarErro(e.getMessage());
+            log.warn("Nota {} com XML inválido: {}", notaId, e.getMessage());
+            return;
+        }
+
+        nota.registrarDadosFiscais(
+                infNFe.chaveAcesso(),
+                infNFe.emit().cnpj(),
+                infNFe.emit().nome(),
+                infNFe.ide().dataEmissao().toInstant(),
+                infNFe.total().icmsTot().valorTotal()
+        );
+
+        List<ItemNota> itens = infNFe.det().stream()
+                .map(det -> new ItemNota(
+                        nota,
+                        det.numeroItem(),
+                        det.prod().descricao(),
+                        det.prod().quantidade(),
+                        det.prod().valorUnitario(),
+                        det.prod().valorTotal()
+                ))
+                .toList();
+        itemNotaRepository.saveAll(itens);
+
+        nota.marcarProcessada();
         log.info("Nota {} em processamento", notaId);
     }
 

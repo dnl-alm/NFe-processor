@@ -29,4 +29,14 @@ public class ItemNota {
     private BigDecimal valorUnitario;
 
     private BigDecimal valorTotal;
+
+    public ItemNota(Nota nota, Integer numeroItem, String descricao,
+                    BigDecimal quantidade, BigDecimal valorUnitario, BigDecimal valorTotal) {
+        this.nota = nota;
+        this.numeroItem = numeroItem;
+        this.descricao = descricao;
+        this.quantidade = quantidade;
+        this.valorUnitario = valorUnitario;
+        this.valorTotal = valorTotal;
+    }
 }

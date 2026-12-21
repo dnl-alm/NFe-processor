@@ -21,7 +21,6 @@ import java.time.Instant;
 
 @Entity
 @Getter
-@Setter
 @NoArgsConstructor
 public class Nota {
 
@@ -63,5 +62,26 @@ public class Nota {
         this.nomeArquivo = nomeArquivo;
         this.xml = xml;
         this.status = StatusNota.RECEBIDA;
+    }
+
+    public void marcarErro(String motivoErro) {
+        this.status = StatusNota.ERRO;
+        this.motivoErro = motivoErro;
+    }
+
+    public void registrarDadosFiscais(String chaveAcesso, String cnpjEmitente, String nomeEmitente, Instant dataEmissao, BigDecimal valorTotal) {
+        this.chaveAcesso = chaveAcesso;
+        this.cnpjEmitente = cnpjEmitente;
+        this.nomeEmitente = nomeEmitente;
+        this.dataEmissao = dataEmissao;
+        this.valorTotal = valorTotal;
+    }
+
+    public void marcarProcessando() {
+        this.status = StatusNota.PROCESSANDO;
+    }
+
+    public void marcarProcessada() {
+        this.status = StatusNota.PROCESSADA;
     }
 }

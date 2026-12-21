@@ -3,6 +3,7 @@ package com.nfe_processor.service;
 import com.nfe_processor.domain.entity.Lote;
 import com.nfe_processor.domain.entity.Nota;
 import com.nfe_processor.domain.enums.StatusLote;
+import com.nfe_processor.domain.enums.StatusNota;
 import com.nfe_processor.dto.response.LoteResponse;
 import com.nfe_processor.event.LoteRecebidoEvent;
 import com.nfe_processor.exception.ArquivoInvalidoException;
@@ -28,6 +29,7 @@ public class LoteService {
     private final LoteRepository loteRepository;
     private final NotaRepository notaRepository;
     private final ApplicationEventPublisher publisher;
+    private static final List<StatusNota> STATUS_COM_ERRO = List.of(StatusNota.ERRO, StatusNota.DUPLICADA);
 
     public LoteService(LoteRepository loteRepository, NotaRepository notaRepository, ApplicationEventPublisher publisher) {
         this.loteRepository = loteRepository;
@@ -86,12 +88,7 @@ public class LoteService {
         );
 
         List<LoteResponse.NotaResponse> notaResponses = notas.stream()
-                .map(nota -> new LoteResponse.NotaResponse(
-                        nota.getId(),
-                        nota.getNomeArquivo(),
-                        nota.getStatus(),
-                        nota.getMotivoErro()
-                ))
+                .map(this::paraNotaResponse)
                 .toList();
 
         return new LoteResponse(
@@ -99,6 +96,26 @@ public class LoteService {
                 lote.getCriadoEm(),
                 status,
                 notaResponses
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<LoteResponse.NotaResponse> buscarErros(Long loteId) {
+        if (!loteRepository.existsById(loteId)) {
+            throw new LoteNaoEncontradoException("Lote não encontrado: " + loteId);
+        }
+
+        return notaRepository.findByLoteIdAndStatusInOrderByIdAsc(loteId, STATUS_COM_ERRO).stream()
+                .map(this::paraNotaResponse)
+                .toList();
+    }
+
+    private LoteResponse.NotaResponse paraNotaResponse(NotaProjection nota) {
+        return new LoteResponse.NotaResponse(
+                nota.getId(),
+                nota.getNomeArquivo(),
+                nota.getStatus(),
+                nota.getMotivoErro()
         );
     }
 
