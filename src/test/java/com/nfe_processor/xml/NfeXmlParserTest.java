@@ -56,4 +56,14 @@ public class NfeXmlParserTest {
         assertTrue(erro.getMessage().contains("Emitente"));
     }
 
+    @Test
+    void devePreservarCasasDecimaisDoValorUnitario() {
+        InfNFeXml nota = parser.ler(carregar("valida-unitario-fracionado.xml"));
+
+        assertEquals(2, nota.det().size());
+        assertEquals(0, new BigDecimal("0.0035").compareTo(nota.det().get(0).prod().valorUnitario()));
+        assertEquals(0, new BigDecimal("0.0124").compareTo(nota.det().get(1).prod().valorUnitario()));
+        assertEquals(0, new BigDecimal("34.50").compareTo(nota.total().icmsTot().valorProdutos()));
+    }
+
 }

@@ -45,6 +45,7 @@ public class NfeXmlParser {
             throw new XmlInvalidoException("Emitente ausente ou incompleto");
         }
         if (infNFe.total() == null || infNFe.total().icmsTot() == null
+                || infNFe.total().icmsTot().valorProdutos() == null
                 || infNFe.total().icmsTot().valorTotal() == null) {
             throw new XmlInvalidoException("Valor total ausente");
         }

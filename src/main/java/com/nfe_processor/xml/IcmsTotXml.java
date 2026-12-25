@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record IcmsTotXml(
+        @JacksonXmlProperty(localName = "vProd") BigDecimal valorProdutos,
         @JacksonXmlProperty(localName = "vNF") BigDecimal valorTotal
 ) {
 }
