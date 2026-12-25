@@ -3,9 +3,11 @@ package com.nfe_processor.service;
 import com.nfe_processor.domain.entity.ItemNota;
 import com.nfe_processor.domain.entity.Nota;
 import com.nfe_processor.domain.enums.StatusNota;
+import com.nfe_processor.exception.RegraFiscalException;
 import com.nfe_processor.exception.XmlInvalidoException;
 import com.nfe_processor.repository.ItemNotaRepository;
 import com.nfe_processor.repository.NotaRepository;
+import com.nfe_processor.validation.ValidadorFiscal;
 import com.nfe_processor.xml.InfNFeXml;
 import com.nfe_processor.xml.NfeXmlParser;
 import lombok.extern.slf4j.Slf4j;
@@ -22,11 +24,16 @@ public class ProcessamentoNotaService {
     private final NotaRepository notaRepository;
     private final ItemNotaRepository itemNotaRepository;
     private final NfeXmlParser nfeXmlParser;
+    private final ValidadorFiscal validadorFiscal;
 
-    public ProcessamentoNotaService(NotaRepository notaRepository,  ItemNotaRepository itemNotaRepository, NfeXmlParser nfeXmlParser) {
+    public ProcessamentoNotaService(NotaRepository notaRepository,
+                                    ItemNotaRepository itemNotaRepository,
+                                    NfeXmlParser nfeXmlParser,
+                                    ValidadorFiscal validadorFiscal) {
         this.notaRepository = notaRepository;
         this.itemNotaRepository = itemNotaRepository;
         this.nfeXmlParser = nfeXmlParser;
+        this.validadorFiscal = validadorFiscal;
     }
 
     @Transactional
@@ -43,9 +50,10 @@ public class ProcessamentoNotaService {
         InfNFeXml infNFe;
         try {
             infNFe = nfeXmlParser.ler(nota.getXml());
-        }  catch (XmlInvalidoException e) {
+            validadorFiscal.validar(infNFe);
+        } catch (XmlInvalidoException | RegraFiscalException e) {
             nota.marcarErro(e.getMessage());
-            log.warn("Nota {} com XML inválido: {}", notaId, e.getMessage());
+            log.warn("Nota {} recusada: {}", notaId, e.getMessage());
             return;
         }
 
