@@ -57,6 +57,13 @@ public class ProcessamentoNotaService {
             return;
         }
 
+        String chaveAcesso = infNFe.chaveAcesso();
+        if (notaRepository.existsByChaveAcesso(chaveAcesso)) {
+            nota.marcarDuplicada("Chave de acesso já processada: " + chaveAcesso);
+            log.warn("Nota {} duplicada: chave {} já processada", notaId, chaveAcesso);
+            return;
+        }
+
         nota.registrarDadosFiscais(
                 infNFe.chaveAcesso(),
                 infNFe.emit().cnpj(),

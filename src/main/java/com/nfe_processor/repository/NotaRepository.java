@@ -11,4 +11,5 @@ import java.util.List;
 public interface NotaRepository extends JpaRepository<Nota, Long> {
     List<NotaProjection> findByLoteId(Long loteId);
     List<NotaProjection> findByLoteIdAndStatusInOrderByIdAsc(Long loteId, Collection<StatusNota> status);
+    boolean existsByChaveAcesso(String chaveAcesso);
 }

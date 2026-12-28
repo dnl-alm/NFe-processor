@@ -64,6 +64,10 @@ public class Nota {
         this.status = StatusNota.RECEBIDA;
     }
 
+    public void marcarDuplicada(String motivo) {
+        this.status = StatusNota.DUPLICADA;
+    }
+
     public void marcarErro(String motivoErro) {
         this.status = StatusNota.ERRO;
         this.motivoErro = motivoErro;
